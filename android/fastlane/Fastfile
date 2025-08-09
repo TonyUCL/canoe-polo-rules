@@ -1,0 +1,15 @@
+default_platform(:android)
+
+platform :android do
+  desc "Build and upload an internal app sharing (Play Console Internal testing)"
+  lane :beta do
+    gradle(task: "bundle", build_type: "Release")
+    upload_to_play_store(
+      track: "internal",
+      aab: Dir["**/build/outputs/bundle/release/*.aab"].first,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end
